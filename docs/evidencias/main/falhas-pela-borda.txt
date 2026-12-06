@@ -1,0 +1,8 @@
+### F3 com os dois providers inteiros em error_500
+  GET /reports/topics/status/363047c31eb7 -> {"state":"failed","reason":"Nenhum modelo disponível para gerar o relatório (primário, fallback e modelo fraco falharam)"}
+  failed em 6.5s
+### F1 com o primário (gpt-fake-large) em timeout
+{"ticket_id":"TK-00042","category":"delivery","priority":"high"}  HTTP 200 em 5.124682s
+  /admin/calls: ['gpt-fake-large:504', 'claude-fake-large:200']
+### F4 com os dois large em error_500
+{"detail":"Extração indisponível: nenhum modelo confiável respondeu; nenhum dado foi gerado para a automação"}  HTTP 503 em 5.183269s
