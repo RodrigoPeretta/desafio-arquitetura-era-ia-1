@@ -3,6 +3,23 @@
     "key_alias": "helpdesk-app",
     "key_env": "HELPDESK_GATEWAY_KEY",
     "models": ["ticket-classification", "reply-suggestion", "topics-report", "order-extraction"],
-    "metadata": {"owner": "helpdesk", "uso": "chave da aplicação"}
+    "max_budget": 50.0,
+    "budget_duration": "30d",
+    "metadata": {"uso": "aplicação do helpdesk; teto mensal de gasto com IA (ADR 0002)"}
+  },
+  {
+    "key_alias": "helpdesk-lab",
+    "key_env": "LAB_GATEWAY_KEY",
+    "models": ["ticket-classification", "reply-suggestion", "topics-report", "order-extraction"],
+    "max_budget": 0.005,
+    "budget_duration": "30d",
+    "metadata": {"uso": "experimentos do time; orçamento mínimo (ADR 0008)"}
+  },
+  {
+    "key_alias": "helpdesk-integracao",
+    "key_env": "INTEGRATION_GATEWAY_KEY",
+    "models": ["ticket-classification", "reply-suggestion", "topics-report", "order-extraction"],
+    "rpm_limit": 2,
+    "metadata": {"uso": "integrações externas; limite de requisições por minuto (ADR 0008)"}
   }
 ]
