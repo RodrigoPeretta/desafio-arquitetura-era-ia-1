@@ -1,0 +1,16 @@
+### Troca de modelo: ticket-classification gpt-fake-large -> claude-fake-large (só gateway)
+app iniciado em: 2026-12-06T15:23:15.592556827Z
+{"ticket_id":"TK-00042","category":"delivery","priority":"high"}  HTTP 200
+  /admin/calls -> openai gpt-fake-large classify 200
+Alteração em gateway/config.yaml (entrada model_name: ticket-classification):
+-    litellm_params: {<<: *openai-large, timeout: 4}
+-    model_info: *price-openai-large
++    litellm_params: {<<: *anthropic-large, timeout: 4}
++    model_info: *price-anthropic-large
+$ docker compose restart gateway && docker compose up -d --wait gateway
+  gateway pronto em 27s
+{"ticket_id":"TK-00042","category":"delivery","priority":"high"}  HTTP 200
+  /admin/calls -> anthropic claude-fake-large classify 200
+app iniciado em: 2026-12-06T15:23:15.592556827Z (não reiniciou)
+### Reversão (mesmo procedimento, de volta para *openai-large)
+  /admin/calls -> openai gpt-fake-large classify 200
