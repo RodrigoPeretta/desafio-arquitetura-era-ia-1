@@ -17,7 +17,8 @@ services:
 
   app:
     build: ./app
-    env_file: .env
+    # Sem env_file: as chaves dos providers ficam só no gateway. A aplicação recebe apenas
+    # o endereço do gateway e a sua chave virtual.
     volumes:
       - ./data:/data:ro
     healthcheck:
@@ -25,6 +26,48 @@ services:
       interval: 2s
       timeout: 3s
       retries: 20
+    environment:
+      GATEWAY_URL: http://gateway:4000
+      GATEWAY_KEY: ${HELPDESK_GATEWAY_KEY}
     depends_on:
       provider-fake:
         condition: service_healthy
+      gateway:
+        condition: service_healthy
+
+  # AI Gateway (LiteLLM Proxy): capacidades lógicas, credenciais dos providers, chaves virtuais,
+  # orçamentos, limites e resiliência. Configuração versionada em gateway/.
+  gateway:
+    image: ghcr.io/berriai/litellm:v1.102.1
+    entrypoint: ["sh", "/gateway/entrypoint.sh"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://litellm:litellm@gateway-db:5432/litellm
+    volumes:
+      - ./gateway:/gateway:ro
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD", "python", "/gateway/healthcheck.py"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+      start_period: 120s
+    depends_on:
+      provider-fake:
+        condition: service_healthy
+      gateway-db:
+        condition: service_healthy
+
+  # Banco do gateway: o LiteLLM só oferece chaves virtuais, orçamento e limites com Postgres (ADR 0007).
+  gateway-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: litellm
+      POSTGRES_DB: litellm
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm -d litellm"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
