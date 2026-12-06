@@ -1,0 +1,13 @@
+t+ 30s apos o pedido: chamadas topics=4 concluidas=3 tokens=27714
+t+ 60s apos o pedido: chamadas topics=8 concluidas=7 tokens=55653
+t+ 90s apos o pedido: chamadas topics=11 concluidas=10 tokens=76822
+t+120s apos o pedido: chamadas topics=14 concluidas=13 tokens=97935
+t+150s apos o pedido: chamadas topics=17 concluidas=16 tokens=118956
+t+180s apos o pedido: chamadas topics=20 concluidas=19 tokens=140024
+t+210s apos o pedido: chamadas topics=23 concluidas=22 tokens=161123
+t+240s apos o pedido: chamadas topics=26 concluidas=25 tokens=182163
+t+270s apos o pedido: chamadas topics=29 concluidas=28 tokens=203314
+t+300s apos o pedido: chamadas topics=32 concluidas=31 tokens=224387
+t+330s apos o pedido: chamadas topics=34 concluidas=34 tokens=234276
+TOTAL: 34 chamadas | in 222114 out 12162 | custo US$ 0.8488
+primeira ts: 2026-12-06T14:43:50.676+00:00 ultima ts: 2026-12-06T14:49:13.412+00:00

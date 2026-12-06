@@ -1,0 +1,21 @@
+### Dor 4: trocar o modelo da F1 (gpt-fake-large -> gpt-fake-mini)
+1) Estado atual
+  POST /tickets/classification status=200
+  /admin/calls -> openai gpt-fake-large classify
+2) Alteração temporária em app/helpdesk/config.py:
+warning: in the working copy of 'app/helpdesk/config.py', LF will be replaced by CRLF the next time Git touches it
+ app/helpdesk/config.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+warning: in the working copy of 'app/helpdesk/config.py', LF will be replaced by CRLF the next time Git touches it
+-CLASSIFICATION_MODEL = "gpt-fake-large"
++CLASSIFICATION_MODEL = "gpt-fake-mini"
+3) docker compose restart app (sem rebuild): o modelo está dentro da imagem
+  POST /tickets/classification status=200
+  /admin/calls -> openai gpt-fake-large classify
+4) docker compose up -d --build --wait app (rebuild + recriação do container)
+  rebuild levou 24s
+  POST /tickets/classification status=200
+  /admin/calls -> openai gpt-fake-mini classify
+5) Reverter: git checkout -- app/ e rebuild
+  POST /tickets/classification status=200
+  /admin/calls -> openai gpt-fake-large classify

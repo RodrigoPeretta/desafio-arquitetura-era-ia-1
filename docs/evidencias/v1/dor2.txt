@@ -1,0 +1,4 @@
+### Dor 2: sugestão de resposta (modo normal)
+Content-Type: application/json
+status=200 primeiro_byte=15.959235s total=15.959424s bytes=2606
+  2026-12-06T14:49:42.142+00:00 anthropic claude-fake-large  task=suggest   stream=False status=200 dur_ms=15951

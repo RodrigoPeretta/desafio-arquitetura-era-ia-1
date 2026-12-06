@@ -1,0 +1,90 @@
+[
+  {
+    "request": {
+      "ticket_id": "TK-00042",
+      "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"
+    },
+    "response": {
+      "ticket_id": "TK-00042",
+      "category": "delivery",
+      "priority": "high"
+    }
+  },
+  {
+    "request": {
+      "ticket_id": "TK-00001",
+      "text": "O código de rastreio do pedido não mostra nenhuma atualização. Aguardo retorno. Obrigado desde já. Sou cliente da loja há bastante tempo. Moro em Campinas, caso ajude."
+    },
+    "response": {
+      "ticket_id": "TK-00001",
+      "category": "delivery",
+      "priority": "medium"
+    }
+  },
+  {
+    "request": {
+      "ticket_id": "TK-00002",
+      "text": "Tenho aqui a nota fiscal 530720. O produto veio quebrado na caixa, pedido #605065. Sou cliente da loja há bastante tempo. Fico no aguardo de uma solução."
+    },
+    "response": {
+      "ticket_id": "TK-00002",
+      "category": "product_defect",
+      "priority": "medium"
+    }
+  },
+  {
+    "request": {
+      "ticket_id": "TK-00003",
+      "text": "Vocês têm loja física na minha cidade? Referente ao pedido #117367. Moro em Campinas, caso ajude. Prefiro contato por e-mail. Obrigado desde já. Fico no aguardo de uma solução."
+    },
+    "response": {
+      "ticket_id": "TK-00003",
+      "category": "other",
+      "priority": "medium"
+    }
+  },
+  {
+    "request": {
+      "ticket_id": "TK-00015",
+      "text": "Tenho aqui a nota fiscal 197527. Preciso fazer a troca do pedido 972600 porque o tamanho não serviu. Podem me ajudar, por favor? Aguardo retorno. Fico no aguardo de uma solução."
+    },
+    "response": {
+      "ticket_id": "TK-00015",
+      "category": "exchange_return",
+      "priority": "medium"
+    }
+  },
+  {
+    "request": {
+      "ticket_id": "TK-00020",
+      "text": "Paguei o boleto de o produto e o pagamento não foi confirmado. Referente ao pedido #819335. Já tentei resolver pelo chat, sem sucesso. Fico no aguardo de uma solução."
+    },
+    "response": {
+      "ticket_id": "TK-00020",
+      "category": "payment",
+      "priority": "medium"
+    }
+  },
+  {
+    "request": {
+      "ticket_id": "TK-00022",
+      "text": "Me arrependi da compra e quero fazer a devolução do pedido. Fico no aguardo de uma solução. Sou cliente da loja há bastante tempo. Moro em Campinas, caso ajude."
+    },
+    "response": {
+      "ticket_id": "TK-00022",
+      "category": "exchange_return",
+      "priority": "medium"
+    }
+  },
+  {
+    "request": {
+      "ticket_id": "TK-00031",
+      "text": "Paguei o boleto de o edredom casal e o pagamento não foi confirmado. Sou cliente da loja há bastante tempo. Obrigado desde já. Prefiro contato por e-mail."
+    },
+    "response": {
+      "ticket_id": "TK-00031",
+      "category": "payment",
+      "priority": "medium"
+    }
+  }
+]
